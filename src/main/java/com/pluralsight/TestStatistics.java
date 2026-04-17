@@ -1,6 +1,6 @@
 package com.pluralsight;
 
-import.java.util.Arrays;
+import java.util.Arrays;
 import java.util.Scanner;
 
 public class TestStatistics {
@@ -24,27 +24,59 @@ public class TestStatistics {
         scanner.close();
     }
 public static int[] getScoresFromUser(Scanner scanner, int count) {
-        int[] scores = new int[count];
+    int[] scores = new int[count];
 
-        for (int i = 0; i < count; i++) {
-            while (true) {
-                System.out.print("Enter score #" + (i +1)+": ");
+    for (int i = 0; i < count; i++) {
+        while (true) {
+            System.out.print("Enter score #" + (i + 1) + ": ");
 
-                if (scanner.hasNextInt()) {
-                    int input = scanner.nextInt();
+            if (scanner.hasNextInt()) {
+                int input = scanner.nextInt();
 
-                    if (input >= 0) {
-                        scores[i] = input;
-                        break;
-                    } else {
-                        System.out.println("Score cannot be negative. try again please.");
-                    } else {
-                        System.out.println("invalid input. Please enter a number.");
-                        scanner.next();
-                    }
+                if (input >= 0) {
+                    scores[i] = input;
+                    break;
+                } else {
+                    System.out.println("Score cannot be negative. try again please.");
+                }
+            } else {
+                    System.out.println("invalid input. Please enter a number.");
+                    scanner.next();
                 }
             }
-            return scores;
         }
+        return scores;
+    }
+    //average
+    public static double calculateAverage(int[] scores) {
+        int sum = 0;
+        for (int score : scores) {
+            sum += score;
+        }
+        return (double) sum / scores.length;
+    }
+    //High
+    public static int findHigh(int[] scores) {
+        int high = scores[0];
+        for (int score : scores) {
+            if (score > high) {
+                high = score;
+            }
+        }
+        return high;
+    }
+    //Low
+    public static int findLow(int[] scores) {
+        int low = scores[0];
+
+        for (int score : scores) {
+            if (score < low) {
+                low = score;
+            }
+        }
+        return low;
+    }
+
 }
+
 }

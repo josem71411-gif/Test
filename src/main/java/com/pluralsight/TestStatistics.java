@@ -23,5 +23,28 @@ public class TestStatistics {
 
         scanner.close();
     }
+public static int[] getScoresFromUser(Scanner scanner, int count) {
+        int[] scores = new int[count];
 
+        for (int i = 0; i < count; i++) {
+            while (true) {
+                System.out.print("Enter score #" + (i +1)+": ");
+
+                if (scanner.hasNextInt()) {
+                    int input = scanner.nextInt();
+
+                    if (input >= 0) {
+                        scores[i] = input;
+                        break;
+                    } else {
+                        System.out.println("Score cannot be negative. try again please.");
+                    } else {
+                        System.out.println("invalid input. Please enter a number.");
+                        scanner.next();
+                    }
+                }
+            }
+            return scores;
+        }
+}
 }

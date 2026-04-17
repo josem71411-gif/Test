@@ -76,7 +76,16 @@ public static int[] getScoresFromUser(Scanner scanner, int count) {
         }
         return low;
     }
+public static double calculateMedian(int[] scores) {
+        int[] sorted = Arrays.copyOf(scores, scores.length);
+        Arrays.sort(sorted);
 
-}
+        int middle = sorted.length / 2;
 
+        if (sorted.length % 2 == 0) {
+            return (sorted[middle - 1] + sorted[middle]) / 2.0;
+        } else {
+            return  sorted[middle];
+        }
+    }
 }
